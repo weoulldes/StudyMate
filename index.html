@@ -191,3 +191,185 @@
                   <p className="text-xs text-gray-300 mt-1 mb-4">Here’s what you have going on.</p>
                   <div className="grid grid-cols-2 gap-2.5">
                     <div className="bg-white/10 p-3 rounded-xl text-center text-xs font-semibold">{projects.length} active projects</div>
+                    12 tasks completed
+
+Next on your list
+<button onClick={() => setActiveTab('Projects')} className="text-xs font-semibold text-blue-900">View all
+
+
+
+
+Build presentation slides
+Nov 12
+Campus, but greener
+Send student survey
+Nov 13
+A better campus app
+Pick up where you left off
+{mainProject && (
+<div onClick={() => setSelectedProject(mainProject)} className="bg-white p-4 rounded-xl border border-gray-200 cursor-pointer hover:border-blue-800">
+
+{mainProject.title}
+{Math.round((mainProject.completedTasks / mainProject.totalTasks) * 100)}%
+{mainProject.completedTasks} of {mainProject.totalTasks} tasks
+<div className="h-full bg-lime-700" style={{ width: ${(mainProject.completedTasks / mainProject.totalTasks) * 100}% }}>
+
+
+)}
+
+) : activeTab === 'Projects' ? (
+
+
+Projects
+Big ideas, organized.
+Your team. Your progress. One place.
+<button onClick={() => setShowNewModal(true)} className="w-10 h-10 rounded-full bg-blue-900 text-white text-xl font-bold flex items-center justify-center">+
+{['Active', 'Completed', 'All'].map(t => (
+<button key={t} onClick={() => setFilter(t)} className={py-2 rounded-lg ${filter === t ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600'}}>{t}
+))}
+{projects.filter(p => filter === 'All' ? true : filter === 'Completed' ? p.completedTasks === p.totalTasks : p.completedTasks < p.totalTasks).map(p => {
+const pct = Math.round((p.completedTasks / p.totalTasks) * 100);
+return (
+<div key={p.id} onClick={() => setSelectedProject(p)} className="bg-white p-4 rounded-2xl border border-gray-200 cursor-pointer">
+
+{p.title}
+Due {p.dueDate}
+
+Due in 3 days
+
+{p.completedTasks} of {p.totalTasks} tasks
+{pct}%
+
+
+<div className="h-full bg-lime-700" style={{ width: ${pct}% }}>
+
+
+);
+})}
+
+
+) : activeTab === 'Chat' ? (
+
+
+Team chat
+Team project
+
+3 members
+
+
+# general
+# research
+# presentation
+
+
+Pinned: Final references due by Thursday, 8 PM.
+
+
+{messages.map(m => (
+<div key={m.id} className={p-3 rounded-2xl max-w-[85%] text-sm ${m.isMe ? 'bg-green-100 ml-auto' : 'bg-white border border-gray-200'}}>
+
+{m.sender}
+{m.time}
+{m.text}
+))}
+
+
+<input value={chatInput} onChange={e => setChatInput(e.target.value)} placeholder="Message..." className="flex-1 bg-white border border-gray-300 rounded-full px-4 py-2 text-sm focus:outline-none" />
+↑
+
+
+) : activeTab === 'Deadlines' ? (
+Deadlines
+A little ahead of time.
+3 items due this week. One clear plan.
+November 2026
+
+{Array.from({ length: 14 }, (_, i) => i + 1).map(day => (
+<div key={day} className={w-8 h-8 rounded-full flex items-center justify-center font-semibold ${day === 10 ? 'bg-blue-900 text-white' : (day === 12 || day === 13) ? 'bg-lime-200 text-gray-900' : 'bg-gray-100 text-gray-700'}}>
+{day}
+
+))}
+
+Coming up
+
+
+
+NOV
+10
+
+Edit presentation
+11:59 PM · Team deadline
+NOV
+13
+
+Send student survey
+5:00 PM · A better campus app
+) : (
+Team workload
+Everyone, in the loop.
+6/9
+Done
+3
+In progress
+1
+To do
+Who’s doing what
+
+{[
+{ name: 'Milana', task: 'Finish references', status: '3/3 done', pct: '100%' },
+{ name: 'Nazerke', task: 'Introduction + speaker notes', status: '2/3 done', pct: '66%' },
+{ name: 'Symbat', task: 'Build presentation slides', status: '1/3 done', pct: '33%' },
+].map(m => (
+
+
+{m.name}
+{m.status}
+{m.task}
+<div className="h-full bg-lime-700" style={{ width: m.pct }}>
+
+
+))}
+
+
+A little support goes a long way. Symbat has a couple of tasks still open—checking in or offering a hand could help keep things on track.
+
+
+)}
+{!showNotifications && !selectedProject && (
+
+{[
+{ name: 'Home', icon: '🏠' },
+{ name: 'Projects', icon: '📁' },
+{ name: 'Chat', icon: '💬' },
+{ name: 'Deadlines', icon: '📅' },
+{ name: 'Team', icon: '👥' },
+].map(t => (
+<button key={t.name} onClick={() => setActiveTab(t.name)} className="flex flex-col items-center">
+{t.icon}
+<span className={text-[11px] mt-0.5 ${activeTab === t.name ? 'font-bold text-blue-900' : 'text-gray-500'}}>{t.name}
+
+))}
+
+)}
+{showNewModal && (
+
+
+
+<button onClick={() => setShowNewModal(false)} className="w-8 h-8 rounded-full bg-gray-200 font-bold">✕
+New project
+Give your next big idea a place to grow.
+Project name
+<input value={newTitle} onChange={e => setNewTitle(e.target.value)} placeholder="Enter project name" className="w-full bg-gray-100 rounded-xl p-3 text-sm mb-3" />
+Course & team
+<input value={newCourse} onChange={e => setNewCourse(e.target.value)} className="w-full bg-gray-100 rounded-xl p-3 text-sm mb-3" />
+Due date
+<input value={newDueDate} onChange={e => setNewDueDate(e.target.value)} className="w-full bg-gray-100 rounded-xl p-3 text-sm mb-5" />
+Create project
+
+
+)}
+
+);
+}
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render();
